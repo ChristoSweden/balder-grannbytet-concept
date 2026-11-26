@@ -17,7 +17,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://dlidcuaiirypinjzlbsd.supabase.co; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://dlidcuaiirypinjzlbsd.supabase.co; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
         }
       ]
     }
@@ -50,6 +50,18 @@
     {
       "source": "/other",
       "destination": "/index.html"
+    }
+  ],
+  "git": {
+    "deploymentEnabled": false
+  },
+  "buildCommand": "node --check community.js && node --test sales-funnel-check.mjs && node scripts/build-funnel.mjs",
+  "outputDirectory": "dist",
+  "installCommand": "npm install --ignore-scripts",
+  "crons": [
+    {
+      "path": "/api/sales-enquiry",
+      "schedule": "17 3 * * *"
     }
   ]
 }
