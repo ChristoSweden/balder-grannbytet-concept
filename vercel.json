@@ -38,6 +38,18 @@
     {
       "source": "/heimstaden",
       "destination": "/index.html"
+    },
+    {
+      "source": "/varnamo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/all",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/other",
+      "destination": "/index.html"
     }
   ]
 }
