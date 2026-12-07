@@ -7,3 +7,26 @@
 .pilot-banner{margin:20px 0 0;padding:16px 20px;border:1px solid #c8d4c3;background:#eaf0e5;border-radius:9px;font-size:13px}.pilot-banner.paused{background:#fff0df;border-color:#dfbe96}.policy{max-width:900px;padding-bottom:50px}.policy h1{font-size:48px;margin-top:30px}.policy h2{margin-top:30px}.policy .notice{background:#fff0df;padding:20px;border-radius:10px}.case{padding:16px;border:1px solid var(--line);border-radius:8px;margin-top:12px;overflow-wrap:anywhere}.case p{white-space:pre-wrap}
 
 .pilot-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 20px}.pilot-banner:focus{outline:3px solid var(--ink);outline-offset:3px}button[aria-disabled="true"]{opacity:.65}
+/* Photographic hero (2026-12): a real Swedish street with a stairwell "lapp" (tear-off notice) laid over it.
+   The lapp is the classic way neighbours in Swedish apartment blocks swap things, so the brand borrows it. */
+.hero.hero-photo{position:relative;display:block;padding:0;margin:26px 0 54px;min-height:560px;border-radius:18px;overflow:hidden;background:#d7d3c3}
+.hero-shot,.hero-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 55%}
+.hero-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,40,35,.38),rgba(18,40,35,0) 55%);pointer-events:none}
+.lapp{position:relative;z-index:1;margin:56px 0 56px 56px;max-width:520px;padding:34px 34px 0;background:#fbfaf4;color:var(--ink);border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.05),0 22px 50px -18px rgba(10,30,25,.55);transform:rotate(-1.2deg)}
+.lapp:before{content:'';position:absolute;top:-11px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3c08f,#c9762f 70%);box-shadow:0 3px 5px rgba(0,0,0,.3)}
+.lapp h1{font-size:clamp(34px,3.9vw,54px);letter-spacing:-1.8px;margin-bottom:16px}
+.lapp .lead{color:#4f625b;margin:0 0 26px}
+.lapp .eyebrow{color:#9a5a26}
+.tabs{list-style:none;margin:0 -34px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px dashed #b9c2b5}
+.tabs li+li{border-left:1.5px dashed #b9c2b5}
+.tabs a{display:flex;align-items:center;justify-content:center;min-height:64px;padding:10px 6px;text-align:center;font-weight:700;font-size:13px;text-decoration:none;line-height:1.25;transition:background .15s,transform .15s}
+.tabs a:hover{background:#eef2e8;transform:translateY(2px) rotate(.6deg)}
+.credit{position:absolute;z-index:1;right:14px;bottom:8px;margin:0;font-size:10px;color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.how.how-photo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:48px;align-items:center}
+.how-shot{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.how-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.how-photo h2{margin-bottom:26px}
+.how-photo .how-grid{gap:28px}
+@media(prefers-reduced-motion:reduce){.tabs a{transition:none}.tabs a:hover{transform:none}}
+@media(max-width:850px){.hero.hero-photo{min-height:0;display:flex;flex-direction:column;background:none;overflow:visible;margin-top:18px}.hero-shot{position:relative;display:block;height:300px;border-radius:14px;overflow:hidden}.hero-shot img{position:absolute}.hero-photo:after{display:none}.lapp{margin:-70px 14px 0;padding:26px 22px 0;transform:rotate(-.8deg)}.tabs{margin:0 -22px}.credit{top:8px;bottom:auto}.how.how-photo{grid-template-columns:1fr;gap:24px}}
+@media(max-width:550px){.hero-shot{height:240px}.credit{top:8px}.tabs{grid-template-columns:repeat(2,1fr)}.tabs li:nth-child(3){border-left:0}.tabs li:nth-child(n+3){border-top:1.5px dashed #b9c2b5}.how-shot{aspect-ratio:16/10}}
