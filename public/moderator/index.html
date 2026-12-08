@@ -1,0 +1,14 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Kvartersbyte · Moderering</title><link rel="icon" href="/brand/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/moderator/moderator.css"></head>
+<body><main>
+<p class="brand">kvartersbyte<span>●</span> moderering</p>
+<section id="locked"><h1>Moderatorsidan</h1><p>Öppna sidan med din privata länk. Länken innehåller nyckeln och skickas aldrig till någon server förutom databasen.</p><label for="key">Eller klistra in nyckeln</label><input id="key" type="password" autocomplete="off"><button id="unlock">Öppna</button></section>
+<section id="panel" hidden>
+ <div id="state" class="state" role="status"></div>
+ <button id="checkin" class="big">Jag har kollat idag – håll piloten öppen 24 timmar till</button>
+ <p class="fine">Tryck en gång om dagen när du har läst anmälningar och ärenden nedan. Om ingen trycker på 24 timmar pausas nya annonser och nya kontakter automatiskt.</p>
+ <h2>Anmälda annonser <span id="rc"></span></h2><div id="reports"></div>
+ <h2>Frågor och integritetsärenden <span id="sc"></span></h2><div id="support"></div>
+ <p><button id="pause" class="ghost">Pausa piloten nu</button></p>
+</section>
+<p id="msg" role="alert"></p>
+</main><script src="/moderator/moderator.js" defer></script></body></html>
