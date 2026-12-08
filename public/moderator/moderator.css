@@ -1,0 +1,10 @@
+body{margin:0;background:#f7f6f0;color:#183d38;font:16px/1.55 system-ui,sans-serif}main{max-width:720px;margin:0 auto;padding:24px 20px 60px}
+.brand{font-weight:850;font-size:22px;letter-spacing:-.8px}.brand span{color:#e08a3c;font-size:12px;padding:0 6px 0 3px}
+h1{font-family:Georgia,serif;font-weight:500;font-size:34px;margin:10px 0}h2{font-family:Georgia,serif;font-weight:500;font-size:24px;margin:34px 0 10px}
+input,textarea{display:block;width:100%;box-sizing:border-box;padding:12px;border:1px solid #9fb0a7;border-radius:8px;font:inherit;margin:6px 0 12px;background:#fff;color:#183d38}
+button{font:inherit;font-weight:700;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid #183d38;background:#183d38;color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:#183d38}button.warn{background:#b23a28;border-color:#b23a28}
+.big{width:100%;min-height:64px;font-size:18px;margin:16px 0 6px}
+.state{padding:16px 18px;border-radius:10px;background:#e3ecdf}.state.off{background:#fff0df}
+.fine{font-size:14px;color:#52645c}.card{background:#fff;border:1px solid #dce2d7;border-radius:10px;padding:16px;margin:10px 0}.card p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}.card small{color:#52645c}.row{display:flex;gap:8px;flex-wrap:wrap}
+#msg{font-weight:700;color:#b23a28}:focus-visible{outline:3px solid #e08a3c;outline-offset:3px}

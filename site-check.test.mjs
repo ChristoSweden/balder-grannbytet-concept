@@ -8,7 +8,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 
 const dist = 'dist';
-const pages = ['index.html', 'privacy.html', 'for-arrangorer/index.html'];
+const pages = ['index.html', 'privacy.html', 'for-arrangorer/index.html', 'moderator/index.html'];
 const read = (f) => fs.readFileSync(path.join(dist, f), 'utf8');
 
 // Collect every same-site URL a page references (src, href, srcset entries).

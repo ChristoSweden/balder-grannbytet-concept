@@ -84,7 +84,7 @@ function checkHandoffReminder(){const h=currentHandoff;if(!h||h.status!=='agreed
 function canStart(){return pilotIsOpen&&(pilotCompany==='all'||pilotCompany===company)&&Date.now()-pilotCheckedAt<90000;}
 function showPilotPause(){const banner=$('#pilotBanner');banner.scrollIntoView({block:'center'});banner.focus();}
 async function pilotStatus(){
- try{const d=await api('pilot');pilotIsOpen=d.open===true;pilotCompany=d.company;pilotArea=d.area||'';pilotCheckedAt=Date.now();$('#pilotBanner').textContent=d.message+(pilotIsOpen?' Område: '+pilotArea+'.':'')+' Läs integritetsinformationen före deltagande.';}
+ try{const d=await api('pilot');pilotIsOpen=d.open===true;pilotCompany=d.company;pilotArea=d.area||'';pilotCheckedAt=Date.now();const scoped=pilotIsOpen&&pilotCompany&&pilotCompany!=='all'&&companies[pilotCompany];$('#pilotBanner').textContent=(scoped?'Kostnadsfri pilot för boende hos '+companies[pilotCompany]+' i Värnamo'+(d.ends_at?' till och med '+new Date(d.ends_at).toLocaleDateString('sv-SE',{day:'numeric',month:'long'}):'')+'. Högst '+(d.limit||30)+' deltagare. Varor kan ha ett pris.':d.message)+(pilotIsOpen&&!scoped?' Område: '+pilotArea+'.':'')+' Läs integritetsinformationen före deltagande.';}
  catch{pilotIsOpen=false;pilotCheckedAt=0;$('#pilotBanner').textContent='Pilotstatus kunde inte verifieras. Nya annonser och kontakter är pausade. Du kan försöka igen eller använda Hjälp & integritet.';}
  $('#pilotBanner').classList.toggle('paused',!canStart());
  $('#createNav').setAttribute('aria-disabled',String(!canStart()));$('#requestNav').setAttribute('aria-disabled',String(!canStart()));
