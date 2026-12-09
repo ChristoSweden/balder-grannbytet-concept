@@ -1,0 +1,8 @@
+# Kvartersbyte: public pages are open to search engines and AI assistants.
+User-agent: *
+Allow: /
+Disallow: /moderator/
+Disallow: /sales-inbox/
+Disallow: /sales/
+
+Sitemap: https://kvartersbyte-independent.vercel.app/sitemap.xml
