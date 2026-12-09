@@ -46,7 +46,7 @@ test('hero photo is local, so the strict CSP (img-src self) allows it', () => {
   const csp = JSON.parse(fs.readFileSync('vercel.json', 'utf8')).headers[0].headers.find((h) => h.key === 'Content-Security-Policy').value;
   assert.match(csp, /img-src 'self'/);
   const html = read('index.html');
-  assert.match(html, /\/img\/hero-gata-1000\.webp/);
+  assert.match(html, /\/img\/kb-1600\.webp/);
   assert.doesNotMatch(html, /<img[^>]+src="https?:/);
 });
 
