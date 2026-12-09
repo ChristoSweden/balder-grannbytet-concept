@@ -56,3 +56,5 @@ body>header .primary{background:var(--orange);border-color:var(--orange);color:#
 .hero-photo .lapp{max-width:620px}.hero-photo .lapp h1{font-size:clamp(34px,3.7vw,54px)}
 .hero.hero-photo+.pilot-banner{margin-top:0}
 @media(max-width:850px){body>header{padding:16px 20px}.hero-photo .lapp h1{font-size:clamp(30px,8vw,40px)}}
+
+.brand{display:inline-flex;align-items:center;gap:10px}.brand-ball{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 auto}
