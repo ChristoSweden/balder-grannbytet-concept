@@ -59,13 +59,17 @@
   "git": {
     "deploymentEnabled": false
   },
-  "buildCommand": "node --check community.js && node --test sales-funnel-check.mjs impact.test.mjs && node scripts/build-funnel.mjs && node --test site-check.test.mjs",
+  "buildCommand": "node --check community.js && node --test sales-funnel-check.mjs impact.test.mjs moderator-reminder.test.mjs && node scripts/build-funnel.mjs && node --test site-check.test.mjs",
   "outputDirectory": "dist",
   "installCommand": "npm install --ignore-scripts",
   "crons": [
     {
       "path": "/api/sales-enquiry",
       "schedule": "17 3 * * *"
+    },
+    {
+      "path": "/api/moderator-reminder",
+      "schedule": "0 6 * * *"
     }
   ]
 }

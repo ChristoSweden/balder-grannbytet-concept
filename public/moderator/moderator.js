@@ -1,16 +1,18 @@
 'use strict';
 // Owner-only moderator page. The key comes from the URL fragment (#k=...) or the form,
-// is kept in sessionStorage only, and is checked inside the database functions kb_moderator_*.
+// is remembered in localStorage on this device only (so the daily reminder e-mail opens the page
+// directly), can be forgotten with one button, and is checked inside the database functions kb_moderator_*.
 const API='https://dlidcuaiirypinjzlbsd.supabase.co/rest/v1/rpc/';
 const PUBLISHABLE='sb_publishable_k40vye_YXbZ5nZXsvQU2jg_SyfAIBrw';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const when=d=>d?new Date(d).toLocaleString('sv-SE',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'–';
 const companies={all:'alla hyresvärdar',finnvedsbostader:'Finnvedsbostäder',balder:'Balder',nivika:'Nivika',heimstaden:'Heimstaden',other:'annan hyresvärd'};
-let key=sessionStorage.getItem('kbmod')||'';
+let key=localStorage.getItem('kbmod')||sessionStorage.getItem('kbmod')||'';
+const remember=k=>{try{localStorage.setItem('kbmod',k);}catch{sessionStorage.setItem('kbmod',k);}};
 let impact=null;
 const frag=new URLSearchParams(location.hash.slice(1)).get('k');
-if(frag){key=frag;sessionStorage.setItem('kbmod',key);history.replaceState(null,'',location.pathname);}
+if(frag){key=frag;remember(key);history.replaceState(null,'',location.pathname);}
 async function rpc(fn,args={}){
  const r=await fetch(API+fn,{method:'POST',headers:{apikey:PUBLISHABLE,'Content-Type':'application/json'},body:JSON.stringify({p_key:key,...args})});
  const d=await r.json().catch(()=>({}));
@@ -34,7 +36,8 @@ async function load(){
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  try{
-  if(b.id==='unlock'){key=$('#key').value.trim();sessionStorage.setItem('kbmod',key);return load();}
+  if(b.id==='unlock'){key=$('#key').value.trim();remember(key);return load();}
+  if(b.id==='forget'){localStorage.removeItem('kbmod');sessionStorage.removeItem('kbmod');key='';location.reload();return;}
   if(b.id==='checkin'){b.disabled=true;await rpc('kb_moderator_checkin');say('');await load();b.disabled=false;$('#state').focus?.();return;}
   if(b.id==='pause'){if(!confirm('Pausa nya annonser och kontakter nu?'))return;await rpc('kb_moderator_pause');return load();}
   if(b.dataset.hide){await rpc('kb_moderator_resolve',{p_type:'report',p_id:b.dataset.hide,p_answer:'Borttagen av moderator',p_remove:true});return load();}
