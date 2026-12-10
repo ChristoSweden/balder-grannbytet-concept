@@ -58,3 +58,6 @@ body>header .primary{background:var(--orange);border-color:var(--orange);color:#
 @media(max-width:850px){body>header{padding:16px 20px}.hero-photo .lapp h1{font-size:clamp(30px,8vw,40px)}}
 
 .brand{display:inline-flex;align-items:center;gap:10px}.brand-ball{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+
+/* Quality pass 2026-12-10: on phones the headline and first lines must show on the first screen. */
+@media(max-width:550px){.hero-shot{height:min(36vh,300px)}.hero-photo .lapp{margin-top:-56px}}
