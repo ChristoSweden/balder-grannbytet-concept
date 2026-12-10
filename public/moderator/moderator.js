@@ -8,6 +8,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const when=d=>d?new Date(d).toLocaleString('sv-SE',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'–';
 const companies={all:'alla hyresvärdar',finnvedsbostader:'Finnvedsbostäder',balder:'Balder',nivika:'Nivika',heimstaden:'Heimstaden',other:'annan hyresvärd'};
 let key=sessionStorage.getItem('kbmod')||'';
+let impact=null;
 const frag=new URLSearchParams(location.hash.slice(1)).get('k');
 if(frag){key=frag;sessionStorage.setItem('kbmod',key);history.replaceState(null,'',location.pathname);}
 async function rpc(fn,args={}){
@@ -38,7 +39,12 @@ document.addEventListener('click',async e=>{
   if(b.id==='pause'){if(!confirm('Pausa nya annonser och kontakter nu?'))return;await rpc('kb_moderator_pause');return load();}
   if(b.dataset.hide){await rpc('kb_moderator_resolve',{p_type:'report',p_id:b.dataset.hide,p_answer:'Borttagen av moderator',p_remove:true});return load();}
   if(b.dataset.keep){await rpc('kb_moderator_resolve',{p_type:'report',p_id:b.dataset.keep,p_answer:'Granskad, annonsen får vara kvar',p_remove:false});return load();}
+  if(b.id==='impactShow'){b.disabled=true;say('');impact=await rpc('kb_moderator_impact',{p_from:$('#ifrom').value,p_to:$('#ito').value});$('#impactReport').innerHTML=KBImpact.html(impact);$('#impactPrint').disabled=false;$('#impactCsv').disabled=false;b.disabled=false;return;}
+  if(b.id==='impactPrint'){document.body.classList.add('print-impact');window.print();return;}
+  if(b.id==='impactCsv'&&impact){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([KBImpact.csv(impact)],{type:'text/csv;charset=utf-8'}));a.download='kvartersbyte-hallbarhetsrapport-'+impact.from+'-'+impact.to+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);return;}
   if(b.dataset.answer){const t=$('#a'+CSS.escape(b.dataset.answer)).value.trim();if(t.length<3)return say('Skriv ett svar först.');await rpc('kb_moderator_resolve',{p_type:'support',p_id:b.dataset.answer,p_answer:t});return load();}
  }catch(err){say(err.message);b.disabled=false;}
 });
+{const p=KBImpact.defaultPeriod();$('#ifrom').value=p.from;$('#ito').value=p.to;}
+window.addEventListener('afterprint',()=>document.body.classList.remove('print-impact'));
 if(key)load();
