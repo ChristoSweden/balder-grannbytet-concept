@@ -1,0 +1,4 @@
+supabase/
+*.sql
+README.md
+OPERATOR_RUNBOOK.md

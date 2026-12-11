@@ -1,0 +1,21 @@
+# Kvartersbyte: public pages are open to search engines and AI assistants.
+User-agent: *
+Allow: /
+Disallow: /moderator/
+Disallow: /sales-inbox/
+Disallow: /sales/
+
+# AI search and assistant crawlers are welcome
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+Allow: /
+Disallow: /moderator/
+Disallow: /sales-inbox/
+Disallow: /sales/
+
+Sitemap: https://kvartersbyte-independent.vercel.app/sitemap.xml
