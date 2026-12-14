@@ -67,3 +67,10 @@ test('residents never see the raw English "Failed to fetch" message', () => {
   assert.match(friendlyError(new TypeError('Load failed')), /^Vi når inte Kvartersbyte/);
   assert.equal(friendlyError(new Error('Annonsen är reserverad.')), 'Annonsen är reserverad.');
 });
+
+test('landlords pay only once the area is open and at least 30 neighbours take part', () => {
+  const html = read('for-arrangorer/index.html');
+  assert.match(html, /minst 30 grannar i området är med/);
+  assert.match(html, /Ingen avgift förrän minst 30 grannar/);
+  assert.doesNotMatch(html, /buy\.stripe\.com/);
+});
