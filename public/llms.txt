@@ -1,0 +1,14 @@
+# Kvartersbyte
+
+> Kvartersbyte is a free, independent neighbour-sharing site in Värnamo, Sweden. Residents lend, give away, sell cheaply or ask for everyday things close to home, then agree a meeting place by message. No app to install, no addresses shown in listings, no payments handled by the service.
+
+- Who: residents of rental and co-op buildings in Värnamo, of any landlord. Not affiliated with or endorsed by any landlord.
+- Status (December 2026): free pilot open for residents of Finnvedsbostäder in Värnamo until 22 December 2026, max 30 participants. Other communities can read but new listings are paused.
+- Language: Swedish.
+- Operator: BeetleSense AB (org.nr 559475-3088), contact christo@beetlesense.com.
+- Privacy: no accounts with names or e-mail; a private key in the browser gives access to your own listings and messages. Listings show for at most 60 days.
+
+## Pages
+- [Kvartersbyte, Finnvedsbostäder pilot](https://kvartersbyte-independent.vercel.app/finnvedsbostader): browse and post listings
+- [För lokala arrangörer](https://kvartersbyte-independent.vercel.app/for-arrangorer/): checklist and pilot request for organisers and landlords
+- [Integritet och pilotvillkor](https://kvartersbyte-independent.vercel.app/privacy.html): privacy notice and pilot terms

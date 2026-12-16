@@ -1,0 +1,1 @@
+import fs from 'node:fs';fs.mkdirSync('dist',{recursive:true});for(const f of ['index.html','community.js','community.css','privacy.html'])fs.copyFileSync(f,'dist/'+f);fs.cpSync('public','dist',{recursive:true});console.log('Public assets built from explicit allowlist.');

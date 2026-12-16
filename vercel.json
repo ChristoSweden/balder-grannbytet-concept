@@ -1,7 +1,75 @@
 {
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://dlidcuaiirypinjzlbsd.supabase.co; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/finnvedsbostader",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/balder",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/nivika",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/heimstaden",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/varnamo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/all",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/other",
+      "destination": "/index.html"
+    }
+  ],
   "git": {
     "deploymentEnabled": false
   },
-  "cleanUrls": true,
-  "trailingSlash": false
+  "buildCommand": "node --check community.js && node --test sales-funnel-check.mjs impact.test.mjs moderator-reminder.test.mjs && node scripts/build-funnel.mjs && node --test site-check.test.mjs",
+  "outputDirectory": "dist",
+  "installCommand": "npm install --ignore-scripts",
+  "crons": [
+    {
+      "path": "/api/sales-enquiry",
+      "schedule": "17 3 * * *"
+    },
+    {
+      "path": "/api/moderator-reminder",
+      "schedule": "0 6 * * *"
+    }
+  ]
 }
